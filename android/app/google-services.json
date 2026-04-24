@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "656138189311",
+    "project_id": "bantay-bill",
+    "storage_bucket": "bantay-bill.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:656138189311:android:d84b90a42f59bcf578cfca",
+        "android_client_info": {
+          "package_name": "com.example.bantay_bill"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "656138189311-558eesnb5hj0pklf4nnemdgr3f3thjo8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9gf80WzCOuZ91Nv1QT_V8BbyD6O0HzPg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "656138189311-558eesnb5hj0pklf4nnemdgr3f3thjo8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
