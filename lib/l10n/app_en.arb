@@ -1,0 +1,885 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "BantayBill",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+
+  "dashboard": "Dashboard",
+  "@dashboard": {
+    "description": "Dashboard screen title and nav label"
+  },
+
+  "electricLabel": "Electric",
+  "@electricLabel": {
+    "description": "Label for electric utility type"
+  },
+
+  "waterLabel": "Water",
+  "@waterLabel": {
+    "description": "Label for water utility type"
+  },
+
+  "addReading": "Add Reading",
+  "@addReading": {
+    "description": "Button label to add a meter reading"
+  },
+
+  "savingTips": "Saving Tips",
+  "@savingTips": {
+    "description": "Nav label and screen title for the tips screen"
+  },
+
+  "reminders": "Reminders",
+  "@reminders": {
+    "description": "Nav label and screen title for the reminders screen"
+  },
+
+  "properties": "Properties",
+  "@properties": {
+    "description": "Nav label and screen title for the properties screen"
+  },
+
+  "budget": "Budget",
+  "@budget": {
+    "description": "Nav label and screen title for the budget screen"
+  },
+
+  "todaysTip": "Today's Tip",
+  "@todaysTip": {
+    "description": "Header label on the daily tip card"
+  },
+
+  "basedOnYourUsage": "Based on Your Usage",
+  "@basedOnYourUsage": {
+    "description": "Header for personalized recommendations section on TipsScreen"
+  },
+
+  "noRemindersSet": "No reminders set. Tap + to add one.",
+  "@noRemindersSet": {
+    "description": "Empty state message on RemindersScreen"
+  },
+
+  "paymentRemindersDue": "Payment Reminders",
+  "@paymentRemindersDue": {
+    "description": "AppBar title on RemindersScreen"
+  },
+
+  "myProperties": "My Properties",
+  "@myProperties": {
+    "description": "AppBar title on PropertiesScreen"
+  },
+
+  "noProperties": "No properties yet. Tap + to add your first property.",
+  "@noProperties": {
+    "description": "Empty state message on PropertiesScreen"
+  },
+
+  "maxPropertiesReached": "You have reached the maximum of 5 properties.",
+  "@maxPropertiesReached": {
+    "description": "Message shown when user tries to exceed 5 properties"
+  },
+
+  "setUpBudget": "Set Up Budget",
+  "@setUpBudget": {
+    "description": "Button label on dashboard budget prompt card"
+  },
+
+  "checkBackSoon": "Check back soon for saving tips.",
+  "@checkBackSoon": {
+    "description": "Fallback message shown in DailyTipCard when tips list is empty"
+  },
+
+  "addMoreReadings": "Add more readings to get personalized tips.",
+  "@addMoreReadings": {
+    "description": "Message on TipsScreen when user has fewer than 1 month of data"
+  },
+
+  "requestTimedOut": "Request timed out. Please try again.",
+  "@requestTimedOut": {
+    "description": "Error message shown when a Firestore request exceeds 10 seconds"
+  },
+
+  "thisMonth": "This Month",
+  "@thisMonth": {
+    "description": "Section header on Dashboard for monthly totals"
+  },
+
+  "budgetStatus": "Budget Status",
+  "@budgetStatus": {
+    "description": "Section header on Dashboard for budget status"
+  },
+
+  "addMeterReading": "Add Meter Reading",
+  "@addMeterReading": {
+    "description": "Section header on Dashboard for add meter reading actions"
+  },
+
+  "consumptionHistory": "Consumption History",
+  "@consumptionHistory": {
+    "description": "Section header on Dashboard for history links"
+  },
+
+  "electricHistory": "Electric History",
+  "@electricHistory": {
+    "description": "Button/screen label for electric meter history"
+  },
+
+  "waterHistory": "Water History",
+  "@waterHistory": {
+    "description": "Button/screen label for water meter history"
+  },
+
+  "scanElectricMeter": "Scan Electric Meter",
+  "@scanElectricMeter": {
+    "description": "Bottom sheet option to scan electric meter via camera"
+  },
+
+  "scanWaterMeter": "Scan Water Meter",
+  "@scanWaterMeter": {
+    "description": "Bottom sheet option to scan water meter via camera"
+  },
+
+  "manualInput": "Manual input",
+  "@manualInput": {
+    "description": "Subtitle on dashboard action buttons for manual meter entry"
+  },
+
+  "cameraOcr": "Camera OCR",
+  "@cameraOcr": {
+    "description": "Subtitle on dashboard action buttons for camera scan"
+  },
+
+  "viewUsage": "View usage",
+  "@viewUsage": {
+    "description": "Subtitle on dashboard history buttons"
+  },
+
+  "noBudgetSet": "No Budget Set",
+  "@noBudgetSet": {
+    "description": "Title in budget prompt card when no budget is configured"
+  },
+
+  "setBudgetPrompt": "Set a monthly budget to track your spending limits.",
+  "@setBudgetPrompt": {
+    "description": "Description in budget prompt card"
+  },
+
+  "profile": "Profile",
+  "@profile": {
+    "description": "Menu item label for Profile"
+  },
+
+  "utilityRates": "Utility Rates",
+  "@utilityRates": {
+    "description": "Menu item label and screen title for Utility Rates settings"
+  },
+
+  "aboutApp": "About App",
+  "@aboutApp": {
+    "description": "Menu item label for About App dialog"
+  },
+
+  "logout": "Logout",
+  "@logout": {
+    "description": "Menu item label for logout action"
+  },
+
+  "manualMeterInput": "Manual Meter Input",
+  "@manualMeterInput": {
+    "description": "AppBar title for ManualMeterInputScreen"
+  },
+
+  "electricMeter": "Electric Meter",
+  "@electricMeter": {
+    "description": "Header on manual input screen for electric meter"
+  },
+
+  "waterMeter": "Water Meter",
+  "@waterMeter": {
+    "description": "Header on manual input screen for water meter"
+  },
+
+  "enterLatestElectricReading": "Enter your latest electric meter reading.",
+  "@enterLatestElectricReading": {
+    "description": "Subtitle on manual input header card for electric"
+  },
+
+  "enterLatestWaterReading": "Enter your latest water meter reading.",
+  "@enterLatestWaterReading": {
+    "description": "Subtitle on manual input header card for water"
+  },
+
+  "saveReading": "Save Reading",
+  "@saveReading": {
+    "description": "Button label to save a meter reading"
+  },
+
+  "saving": "Saving...",
+  "@saving": {
+    "description": "Loading state label on save button"
+  },
+
+  "lastReading": "Last reading",
+  "@lastReading": {
+    "description": "Label for previous reading info row"
+  },
+
+  "noPreviousReading": "No previous reading yet",
+  "@noPreviousReading": {
+    "description": "Placeholder when no prior reading exists"
+  },
+
+  "currentRate": "Current rate",
+  "@currentRate": {
+    "description": "Label for current utility rate info row"
+  },
+
+  "pleaseEnterMeterReading": "Please enter a meter reading",
+  "@pleaseEnterMeterReading": {
+    "description": "Validation error when meter reading field is empty"
+  },
+
+  "pleaseEnterValidNumber": "Please enter a valid number",
+  "@pleaseEnterValidNumber": {
+    "description": "Validation error when input is not a valid number"
+  },
+
+  "readingCannotBeNegative": "Reading cannot be negative",
+  "@readingCannotBeNegative": {
+    "description": "Validation error when reading value is negative"
+  },
+
+  "newMeterCycle": "New Meter Cycle?",
+  "@newMeterCycle": {
+    "description": "Dialog title for meter reset confirmation"
+  },
+
+  "newMeterCycleMessage": "This reading is lower than your previous reading.\n\nOnly continue if your meter was replaced, reset, or you are starting a new cycle.",
+  "@newMeterCycleMessage": {
+    "description": "Dialog message explaining meter reset scenario"
+  },
+
+  "saveAsReset": "Save as Reset",
+  "@saveAsReset": {
+    "description": "Dialog confirm button for meter reset"
+  },
+
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Generic cancel button label"
+  },
+
+  "readingSaved": "Reading Saved",
+  "@readingSaved": {
+    "description": "Title of the success dialog after saving a reading"
+  },
+
+  "done": "Done",
+  "@done": {
+    "description": "Button label to dismiss a success dialog"
+  },
+
+  "savedAsNewMeterCycle": "Saved as a new meter cycle.",
+  "@savedAsNewMeterCycle": {
+    "description": "Additional note in saved dialog when reading was a reset"
+  },
+
+  "noReadingsYet": "No readings yet",
+  "@noReadingsYet": {
+    "description": "Empty state title on HistoryScreen"
+  },
+
+  "noReadingsMessage": "Scan or manually add your first meter reading to start building your usage history.",
+  "@noReadingsMessage": {
+    "description": "Empty state body on HistoryScreen"
+  },
+
+  "readingRecords": "Reading Records",
+  "@readingRecords": {
+    "description": "Section header above reading list on HistoryScreen"
+  },
+
+  "usageTrend": "Usage Trend",
+  "@usageTrend": {
+    "description": "Chart section title on HistoryScreen"
+  },
+
+  "latestEstimatedBill": "Latest Estimated Bill",
+  "@latestEstimatedBill": {
+    "description": "Label in summary card on HistoryScreen"
+  },
+
+  "totalUsage": "Total usage",
+  "@totalUsage": {
+    "description": "Summary row label on HistoryScreen"
+  },
+
+  "averagePerReading": "Average per reading",
+  "@averagePerReading": {
+    "description": "Summary row label on HistoryScreen"
+  },
+
+  "totalEstimatedCost": "Total estimated cost",
+  "@totalEstimatedCost": {
+    "description": "Summary row label on HistoryScreen"
+  },
+
+  "daily": "Daily",
+  "@daily": {
+    "description": "Toggle label for daily view mode in history"
+  },
+
+  "weekly": "Weekly",
+  "@weekly": {
+    "description": "Toggle label for weekly view mode in history"
+  },
+
+  "monthly": "Monthly",
+  "@monthly": {
+    "description": "Toggle label for monthly view mode in history"
+  },
+
+  "spike": "Spike",
+  "@spike": {
+    "description": "Badge label for anomalous consumption spike in history"
+  },
+
+  "myProfile": "My Profile",
+  "@myProfile": {
+    "description": "AppBar title on ProfileScreen"
+  },
+
+  "personalInformation": "Personal Information",
+  "@personalInformation": {
+    "description": "Section header on ProfileScreen"
+  },
+
+  "displayName": "Display Name",
+  "@displayName": {
+    "description": "Label for display name text field on ProfileScreen"
+  },
+
+  "pleaseEnterDisplayName": "Please enter your display name",
+  "@pleaseEnterDisplayName": {
+    "description": "Validation error on ProfileScreen name field"
+  },
+
+  "saveChanges": "Save Changes",
+  "@saveChanges": {
+    "description": "Button label on ProfileScreen to save profile edits"
+  },
+
+  "profileUpdatedSuccessfully": "Profile updated successfully!",
+  "@profileUpdatedSuccessfully": {
+    "description": "SnackBar message after successful profile update"
+  },
+
+  "testingTools": "Testing Tools",
+  "@testingTools": {
+    "description": "Section header for testing tools on ProfileScreen"
+  },
+
+  "resetTestReadings": "Reset Test Readings",
+  "@resetTestReadings": {
+    "description": "Title for the reset readings section on ProfileScreen"
+  },
+
+  "resetReadingsDescription": "Deletes saved meter readings only. Your profile and utility rates will stay unchanged.",
+  "@resetReadingsDescription": {
+    "description": "Description for reset readings action on ProfileScreen"
+  },
+
+  "resetReadings": "Reset Readings",
+  "@resetReadings": {
+    "description": "Button label to trigger readings reset on ProfileScreen"
+  },
+
+  "resetting": "Resetting...",
+  "@resetting": {
+    "description": "Loading state label for reset readings button"
+  },
+
+  "resetMeterReadingsTitle": "Reset meter readings?",
+  "@resetMeterReadingsTitle": {
+    "description": "Confirmation dialog title for resetting readings"
+  },
+
+  "resetMeterReadingsMessage": "This will remove all saved electric and water readings used for testing.\n\nYour utility rates and profile will not be deleted.\n\nThis action cannot be undone.",
+  "@resetMeterReadingsMessage": {
+    "description": "Confirmation dialog body for resetting readings"
+  },
+
+  "reset": "Reset",
+  "@reset": {
+    "description": "Confirm button in reset readings dialog"
+  },
+
+  "testReadingsResetSuccessfully": "Test readings reset successfully.",
+  "@testReadingsResetSuccessfully": {
+    "description": "SnackBar message after successful readings reset"
+  },
+
+  "budgetAlertsHistory": "Budget Alerts History",
+  "@budgetAlertsHistory": {
+    "description": "AppBar title on BudgetHistoryScreen"
+  },
+
+  "noThresholdEvents": "No threshold events recorded yet.",
+  "@noThresholdEvents": {
+    "description": "Empty state message on BudgetHistoryScreen"
+  },
+
+  "failedToLoadHistory": "Failed to load history. Please try again.",
+  "@failedToLoadHistory": {
+    "description": "Error state message on BudgetHistoryScreen"
+  },
+
+  "retry": "Retry",
+  "@retry": {
+    "description": "Button label to retry loading on error states"
+  },
+
+  "viewHistory": "View History",
+  "@viewHistory": {
+    "description": "Action button on BudgetSetupScreen to open budget history"
+  },
+
+  "monthlyBudget": "Monthly budget",
+  "@monthlyBudget": {
+    "description": "Label for budget amount text fields on BudgetSetupScreen"
+  },
+
+  "electricBudget": "Electric Budget",
+  "@electricBudget": {
+    "description": "Card title for electric budget on BudgetSetupScreen"
+  },
+
+  "waterBudget": "Water Budget",
+  "@waterBudget": {
+    "description": "Card title for water budget on BudgetSetupScreen"
+  },
+
+  "currentSpending": "Current spending",
+  "@currentSpending": {
+    "description": "Label for current spending shown on budget cards"
+  },
+
+  "saveBudget": "Save Budget",
+  "@saveBudget": {
+    "description": "Button label to save budget on BudgetSetupScreen"
+  },
+
+  "budgetSavedSuccessfully": "Budget saved successfully!",
+  "@budgetSavedSuccessfully": {
+    "description": "SnackBar message after budget is saved"
+  },
+
+  "enterValidNumber": "Enter a valid number",
+  "@enterValidNumber": {
+    "description": "Validation error for non-numeric budget input"
+  },
+
+  "amountMustBeAtLeast": "Amount must be at least ₱1.00",
+  "@amountMustBeAtLeast": {
+    "description": "Validation error when budget amount is below minimum"
+  },
+
+  "alertThresholdsInfo": "You'll be alerted when spending reaches:",
+  "@alertThresholdsInfo": {
+    "description": "Header text in thresholds info card on BudgetSetupScreen"
+  },
+
+  "threshold75Label": "Warning — approaching your limit",
+  "@threshold75Label": {
+    "description": "Description for 75% budget threshold"
+  },
+
+  "threshold90Label": "High Warning — near your limit",
+  "@threshold90Label": {
+    "description": "Description for 90% budget threshold"
+  },
+
+  "threshold100Label": "Over Budget — limit exceeded",
+  "@threshold100Label": {
+    "description": "Description for 100% budget threshold"
+  },
+
+  "notificationsDisabledBanner": "Push notifications are disabled. Budget alerts will only appear in-app. Enable notifications in your device settings to receive push alerts.",
+  "@notificationsDisabledBanner": {
+    "description": "Banner shown when notification permission is denied on BudgetSetupScreen"
+  },
+
+  "paymentReminders": "Payment Reminders",
+  "@paymentReminders": {
+    "description": "AppBar title on RemindersScreen"
+  },
+
+  "newReminder": "New Reminder",
+  "@newReminder": {
+    "description": "AppBar title when creating a new reminder"
+  },
+
+  "editReminder": "Edit Reminder",
+  "@editReminder": {
+    "description": "AppBar title when editing an existing reminder"
+  },
+
+  "utilityType": "Utility Type",
+  "@utilityType": {
+    "description": "Form field label for utility type selection in ReminderFormScreen"
+  },
+
+  "dueDay": "Due Day",
+  "@dueDay": {
+    "description": "Form field label for due day in ReminderFormScreen"
+  },
+
+  "advanceNotice": "Advance Notice",
+  "@advanceNotice": {
+    "description": "Form field label for advance notice period in ReminderFormScreen"
+  },
+
+  "saveReminder": "Save",
+  "@saveReminder": {
+    "description": "Button label to save a reminder"
+  },
+
+  "invalidDueDayMessage": "Please choose a due date between 1 and 28 to ensure reminders fire every month.",
+  "@invalidDueDayMessage": {
+    "description": "Validation error when due day is outside [1, 28]"
+  },
+
+  "billPaymentDueSoon": "Bill Payment Due Soon",
+  "@billPaymentDueSoon": {
+    "description": "Title of the payment reminder push notification"
+  },
+
+  "electricDueInDays": "Your Electric bill is due in {days} day(s).",
+  "@electricDueInDays": {
+    "description": "Body of the electric payment reminder push notification",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "Number of days until due date"
+      }
+    }
+  },
+
+  "waterDueInDays": "Your Water bill is due in {days} day(s).",
+  "@waterDueInDays": {
+    "description": "Body of the water payment reminder push notification",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "Number of days until due date"
+      }
+    }
+  },
+
+  "deleteReminderConfirmTitle": "Delete Reminder?",
+  "@deleteReminderConfirmTitle": {
+    "description": "Confirmation dialog title for deleting a reminder"
+  },
+
+  "deleteReminderConfirmMessage": "This reminder and its scheduled notification will be permanently removed.",
+  "@deleteReminderConfirmMessage": {
+    "description": "Confirmation dialog body for deleting a reminder"
+  },
+
+  "delete": "Delete",
+  "@delete": {
+    "description": "Confirm button label for delete actions"
+  },
+
+  "notificationPermissionRequired": "Notification permission is required for reminders to work.",
+  "@notificationPermissionRequired": {
+    "description": "Message shown when notification permission is denied on ReminderFormScreen"
+  },
+
+  "openSettings": "Open Settings",
+  "@openSettings": {
+    "description": "Button to open system permission settings"
+  },
+
+  "newProperty": "New Property",
+  "@newProperty": {
+    "description": "AppBar title when creating a new property"
+  },
+
+  "editProperty": "Edit Property",
+  "@editProperty": {
+    "description": "AppBar title when editing an existing property"
+  },
+
+  "propertyName": "Property Name",
+  "@propertyName": {
+    "description": "Form field label for property name in PropertyFormScreen"
+  },
+
+  "propertyNameValidationError": "Property name must be 1–40 characters.",
+  "@propertyNameValidationError": {
+    "description": "Validation error for invalid property name"
+  },
+
+  "save": "Save",
+  "@save": {
+    "description": "Generic save button label"
+  },
+
+  "cannotDeleteDefaultProperty": "You cannot delete your default property. Set another property as default first.",
+  "@cannotDeleteDefaultProperty": {
+    "description": "Error message when user tries to delete the default property"
+  },
+
+  "deletePropertyConfirmTitle": "Delete Property?",
+  "@deletePropertyConfirmTitle": {
+    "description": "Confirmation dialog title for deleting a property"
+  },
+
+  "deletePropertyConfirmMessage": "All meter readings and budgets for this property will be permanently deleted. This action cannot be undone.",
+  "@deletePropertyConfirmMessage": {
+    "description": "Confirmation dialog body for deleting a property"
+  },
+
+  "defaultBadge": "Default",
+  "@defaultBadge": {
+    "description": "Badge label shown on the default property tile"
+  },
+
+  "setAsDefault": "Set as Default",
+  "@setAsDefault": {
+    "description": "Popup menu option to set a property as default"
+  },
+
+  "edit": "Edit",
+  "@edit": {
+    "description": "Generic edit menu option label"
+  },
+
+  "createFirstProperty": "Create your first property to start tracking utility usage.",
+  "@createFirstProperty": {
+    "description": "Prompt message shown on Dashboard when user has no properties"
+  },
+
+  "allTips": "All Tips",
+  "@allTips": {
+    "description": "Section header for the full tips list on TipsScreen"
+  },
+
+  "electric": "Electric",
+  "@electric": {
+    "description": "Category label for electric tips"
+  },
+
+  "water": "Water",
+  "@water": {
+    "description": "Category label for water tips"
+  },
+
+  "general": "General",
+  "@general": {
+    "description": "Category label for general tips"
+  },
+
+  "checkBackSoonTips": "Check back soon for saving tips.",
+  "@checkBackSoonTips": {
+    "description": "Empty state message on TipsScreen when tips list is empty"
+  },
+
+  "failedToLoadReadings": "Failed to load readings. Please try again.",
+  "@failedToLoadReadings": {
+    "description": "SnackBar error when reading data fails to load"
+  },
+
+  "noLoggedInUser": "No logged-in user found.",
+  "@noLoggedInUser": {
+    "description": "Error message when no authenticated user is found"
+  },
+
+  "notAuthenticated": "Not authenticated.",
+  "@notAuthenticated": {
+    "description": "Error message when user is not authenticated"
+  },
+
+  "noUserDataFound": "No user data found.",
+  "@noUserDataFound": {
+    "description": "Message shown on ProfileScreen when user data is missing"
+  },
+
+  "googleProfilePhotoConnected": "Google profile photo connected",
+  "@googleProfilePhotoConnected": {
+    "description": "Status text on ProfileScreen when Google photo is used"
+  },
+
+  "usingDefaultAvatar": "Using default profile avatar",
+  "@usingDefaultAvatar": {
+    "description": "Status text on ProfileScreen when no Google photo"
+  },
+
+  "failedToResetReadings": "Failed to reset readings.",
+  "@failedToResetReadings": {
+    "description": "Error SnackBar when readings reset fails"
+  },
+
+  "scanElectric": "Scan Electric",
+  "@scanElectric": {
+    "description": "Dashboard action button title for scanning electric meter"
+  },
+
+  "scanWater": "Scan Water",
+  "@scanWater": {
+    "description": "Dashboard action button title for scanning water meter"
+  },
+
+  "daysBefore": "days before",
+  "@daysBefore": {
+    "description": "Suffix for advance notice option (e.g. '3 days before')"
+  },
+
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Generic confirm button label"
+  },
+
+  "dueDayValidationError": "Please choose a due date between 1 and 28 to ensure reminders fire every month.",
+  "@dueDayValidationError": {
+    "description": "Validation error message when user selects a due date outside [1, 28]"
+  },
+
+  "deletePropertyWarning": "All meter readings and budgets for this property will be permanently deleted.",
+  "@deletePropertyWarning": {
+    "description": "Warning shown in delete confirmation dialog for a property"
+  },
+
+  "monthlyEstimate": "Monthly Estimate",
+  "@monthlyEstimate": {
+    "description": "Label for monthly estimated bill on Dashboard"
+  },
+
+  "consumption": "Consumption",
+  "@consumption": {
+    "description": "Label for consumption value"
+  },
+
+  "estimatedBill": "Estimated Bill",
+  "@estimatedBill": {
+    "description": "Label for estimated bill amount"
+  },
+
+  "history": "History",
+  "@history": {
+    "description": "Navigation label for history screen"
+  },
+
+  "meterReading": "Meter Reading",
+  "@meterReading": {
+    "description": "Label for meter reading value"
+  },
+
+  "previousReading": "Previous Reading",
+  "@previousReading": {
+    "description": "Label for previous meter reading value"
+  },
+
+  "signOut": "Sign Out",
+  "@signOut": {
+    "description": "Button label to sign out"
+  },
+
+  "signIn": "Sign In",
+  "@signIn": {
+    "description": "Button label to sign in"
+  },
+
+  "email": "Email",
+  "@email": {
+    "description": "Label for email input field"
+  },
+
+  "password": "Password",
+  "@password": {
+    "description": "Label for password input field"
+  },
+
+  "savingTipsTitle": "Saving Tips",
+  "@savingTipsTitle": {
+    "description": "AppBar title on TipsScreen"
+  },
+
+  "next": "Next",
+  "@next": {
+    "description": "Label for next scheduled reminder date"
+  },
+
+  "remindDaysBefore": "Remind {days} days before",
+  "@remindDaysBefore": {
+    "description": "Subtitle showing advance notice for a reminder",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+
+  "electricDueDayTitle": "Electric — Due day {day}",
+  "@electricDueDayTitle": {
+    "description": "Title for electric reminder list tile",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+
+  "waterDueDayTitle": "Water — Due day {day}",
+  "@waterDueDayTitle": {
+    "description": "Title for water reminder list tile",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+
+  "loading": "Loading...",
+  "@loading": {
+    "description": "Generic loading indicator label"
+  },
+
+  "error": "Error",
+  "@error": {
+    "description": "Generic error label"
+  },
+
+  "budgetSetup": "Budget Setup",
+  "@budgetSetup": {
+    "description": "AppBar title on BudgetSetupScreen"
+  },
+
+  "currentReading": "Current Reading",
+  "@currentReading": {
+    "description": "Label for current meter reading input field"
+  },
+
+  "submitReading": "Submit Reading",
+  "@submitReading": {
+    "description": "Button label to submit a meter reading"
+  },
+
+  "readingSubmitted": "Reading submitted successfully.",
+  "@readingSubmitted": {
+    "description": "Success message after submitting a meter reading"
+  },
+
+  "confirmReset": "Confirm Reset",
+  "@confirmReset": {
+    "description": "Title for reset confirmation dialog"
+  },
+
+  "resetWarning": "All readings will be permanently deleted. This cannot be undone.",
+  "@resetWarning": {
+    "description": "Warning message in reset confirmation dialog"
+  }
+}

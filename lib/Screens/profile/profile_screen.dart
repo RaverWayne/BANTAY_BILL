@@ -1,7 +1,10 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../providers/auth_provider.dart';
+import 'package:bantay_bill/l10n/app_localizations.dart';
+import '../../Providers/auth_provider.dart';
 import '../../services/meter_service.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -49,7 +52,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success ? 'Profile updated successfully!' : authProvider.errorMessage,
+          success ? AppLocalizations.of(context)!.profileUpdatedSuccessfully : authProvider.errorMessage,
         ),
         backgroundColor: success ? Colors.green : Colors.red,
       ),
@@ -61,8 +64,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     if (firebaseUser == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No logged-in user found.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.noLoggedInUser),
           backgroundColor: Colors.red,
         ),
       );
@@ -76,16 +79,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
           ),
-          title: const Text('Reset meter readings?'),
-          content: const Text(
-            'This will remove all saved electric and water readings used for testing.\n\n'
-            'Your utility rates and profile will not be deleted.\n\n'
-            'This action cannot be undone.',
+          title: Text(AppLocalizations.of(context)!.resetMeterReadingsTitle),
+          content: Text(
+            AppLocalizations.of(context)!.resetMeterReadingsMessage,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context)!.cancel),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -93,7 +94,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 foregroundColor: Colors.white,
               ),
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Reset'),
+              child: Text(AppLocalizations.of(context)!.reset),
             ),
           ],
         );
@@ -107,13 +108,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
 
     try {
-      await _meterService.resetAllReadings(firebaseUser.uid);
+      // TODO(task-6.4): Replace 'default' with PropertyProvider.activeProperty?.id when ProfileScreen  daDD22212   
+      // is updated in Phase 6. resetAllReadings will also need the active propertyId.
+      await _meterService.resetAllReadings(firebaseUser.uid, propertyId: 'default');
 
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Test readings reset successfully.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.testReadingsResetSuccessfully),
           backgroundColor: Colors.green,
         ),
       );
@@ -159,17 +162,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Profile'),
+        title: Text(AppLocalizations.of(context)!.myProfile),
         centerTitle: true,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: user == null
-              ? const Center(
-                  child: Text('No user data found.'),
-                )
-              : Form(
+              ? Center(
+                  child: Text(AppLocalizations.of(context)!.noUserDataFound),
+                )              : Form(
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -229,7 +231,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const SizedBox(height: 24),
 
                       Text(
-                        'Personal Information',
+                        AppLocalizations.of(context)!.personalInformation,
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -240,7 +242,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       TextFormField(
                         controller: _nameController,
                         decoration: InputDecoration(
-                          labelText: 'Display Name',
+                          labelText: AppLocalizations.of(context)!.displayName,
                           prefixIcon: const Icon(Icons.person_outline),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
@@ -248,7 +250,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your display name';
+                            return AppLocalizations.of(context)!.pleaseEnterDisplayName;
                           }
                           return null;
                         },
@@ -301,9 +303,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Text(
-                                  'Save Changes',
-                                  style: TextStyle(
+                              : Text(
+                                  AppLocalizations.of(context)!.saveChanges,
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -314,7 +316,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const SizedBox(height: 30),
 
                       Text(
-                        'Testing Tools',
+                        AppLocalizations.of(context)!.testingTools,
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -335,16 +337,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
-                              children: const [
-                                Icon(
+                              children: [
+                                const Icon(
                                   Icons.warning_amber_rounded,
                                   color: Colors.red,
                                 ),
-                                SizedBox(width: 10),
+                                const SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
-                                    'Reset Test Readings',
-                                    style: TextStyle(
+                                    AppLocalizations.of(context)!.resetTestReadings,
+                                    style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       color: Colors.red,
                                       fontSize: 16,
@@ -354,9 +356,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ],
                             ),
                             const SizedBox(height: 8),
-                            const Text(
-                              'Deletes saved meter readings only. Your profile and utility rates will stay unchanged.',
-                              style: TextStyle(color: Colors.black54),
+                            Text(
+                              AppLocalizations.of(context)!.resetReadingsDescription,
+                              style: const TextStyle(color: Colors.black54),
                             ),
                             const SizedBox(height: 14),
                             SizedBox(
@@ -376,8 +378,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     : const Icon(Icons.delete_forever_rounded),
                                 label: Text(
                                   _isResettingReadings
-                                      ? 'Resetting...'
-                                      : 'Reset Readings',
+                                      ? AppLocalizations.of(context)!.resetting
+                                      : AppLocalizations.of(context)!.resetReadings,
                                 ),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: Colors.red,

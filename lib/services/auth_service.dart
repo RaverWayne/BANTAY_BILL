@@ -1,7 +1,7 @@
 // ignore_for_file: constant_identifier_names
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import '../models/user_model.dart';
+import '../Models/user_model.dart';
 import 'logging_service.dart';
 
 class AuthService {

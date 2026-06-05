@@ -1,6 +1,9 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../services/ocr_service.dart';
 
 class CameraMeterScreen extends StatefulWidget {
@@ -15,7 +18,8 @@ class CameraMeterScreen extends StatefulWidget {
   State<CameraMeterScreen> createState() => _CameraMeterScreenState();
 }
 
-class _CameraMeterScreenState extends State<CameraMeterScreen> {
+class _CameraMeterScreenState extends State<CameraMeterScreen>
+    with SingleTickerProviderStateMixin {
   CameraController? _cameraController;
   List<CameraDescription> _cameras = [];
 
@@ -25,16 +29,38 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
 
   String? _capturedImagePath;
 
+  // Zoom
+  double _currentZoom = 1.0;
+  double _minZoom = 1.0;
+  double _maxZoom = 1.0;
+
+  // Scan line animation
+  late AnimationController _scanAnimController;
+  late Animation<double> _scanAnimation;
+
   final OcrService _ocrService = OcrService();
+  final ImagePicker _imagePicker = ImagePicker();
 
   @override
   void initState() {
     super.initState();
+
+    // Scan line: 2-second loop, ping-pong
+    _scanAnimController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2000),
+    )..repeat(reverse: true);
+
+    _scanAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _scanAnimController, curve: Curves.easeInOut),
+    );
+
     _initializeCamera();
   }
 
   @override
   void dispose() {
+    _scanAnimController.dispose();
     _cameraController?.setFlashMode(FlashMode.off);
     _cameraController?.dispose();
     _ocrService.dispose();
@@ -65,10 +91,17 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
       await _cameraController!.initialize();
       await _cameraController!.setFlashMode(FlashMode.off);
 
+      // Fetch zoom limits
+      final minZoom = await _cameraController!.getMinZoomLevel();
+      final maxZoom = await _cameraController!.getMaxZoomLevel();
+
       if (!mounted) return;
 
       setState(() {
         _isCameraReady = true;
+        _minZoom = minZoom;
+        _maxZoom = maxZoom;
+        _currentZoom = minZoom;
       });
     } catch (e) {
       if (!mounted) return;
@@ -129,6 +162,45 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
           _isCapturing = false;
         });
       }
+    }
+  }
+
+  Future<void> _pickFromGallery() async {
+    try {
+      final XFile? picked = await _imagePicker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 90,
+      );
+
+      if (picked == null) return;
+
+      if (!mounted) return;
+
+      setState(() {
+        _capturedImagePath = picked.path;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      _showSnackBar('Could not open gallery: $e');
+    }
+  }
+
+  Future<void> _setZoom(double value) async {
+    if (_cameraController == null ||
+        !_cameraController!.value.isInitialized) {
+      return;
+    }
+
+    final clamped = value.clamp(_minZoom, _maxZoom);
+
+    try {
+      await _cameraController!.setZoomLevel(clamped);
+      if (!mounted) return;
+      setState(() {
+        _currentZoom = clamped;
+      });
+    } catch (_) {
+      // Zoom not supported — ignore silently
     }
   }
 
@@ -356,7 +428,7 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
               children: [
                 CameraPreview(_cameraController!),
                 Container(color: Colors.black.withOpacity(0.18)),
-                const _ScanFrameOverlay(),
+                _ScanFrameOverlay(scanAnimation: _scanAnimation),
                 Positioned(
                   left: 24,
                   right: 24,
@@ -384,9 +456,40 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
             ),
           ),
         ),
+
+        // Zoom slider (only shown when zoom range is meaningful)
+        if (_maxZoom > _minZoom + 0.1)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+            child: Row(
+              children: [
+                const Icon(Icons.zoom_out_rounded,
+                    color: Colors.white54, size: 20),
+                Expanded(
+                  child: Slider(
+                    value: _currentZoom,
+                    min: _minZoom,
+                    max: _maxZoom,
+                    divisions: ((_maxZoom - _minZoom) * 10).toInt().clamp(1, 100),
+                    activeColor: Colors.white,
+                    inactiveColor: Colors.white24,
+                    onChanged: _setZoom,
+                  ),
+                ),
+                const Icon(Icons.zoom_in_rounded,
+                    color: Colors.white54, size: 20),
+                const SizedBox(width: 4),
+                Text(
+                  '${_currentZoom.toStringAsFixed(1)}×',
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 26),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 26),
           color: Colors.black,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -419,7 +522,12 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
                       : const Icon(Icons.camera_alt_rounded, size: 34),
                 ),
               ),
-              const SizedBox(width: 58),
+              _CircleIconButton(
+                icon: Icons.photo_library_rounded,
+                label: 'Gallery',
+                isActive: false,
+                onTap: _pickFromGallery,
+              ),
             ],
           ),
         ),
@@ -431,12 +539,20 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
     return Column(
       children: [
         Expanded(
-          child: Container(
-            color: Colors.black,
-            child: Image.file(
-              File(_capturedImagePath!),
-              width: double.infinity,
-              fit: BoxFit.contain,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              elevation: 8,
+              child: Image.file(
+                File(_capturedImagePath!),
+                width: double.infinity,
+                height: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),
@@ -483,21 +599,85 @@ class _CameraMeterScreenState extends State<CameraMeterScreen> {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Scan frame overlay — corner brackets + animated scan line + label
+// ---------------------------------------------------------------------------
+
 class _ScanFrameOverlay extends StatelessWidget {
-  const _ScanFrameOverlay();
+  final Animation<double> scanAnimation;
+
+  const _ScanFrameOverlay({required this.scanAnimation});
 
   @override
   Widget build(BuildContext context) {
+    const frameWidth = 280.0;
+    const frameHeight = 130.0;
+
     return Center(
       child: SizedBox(
-        width: 280,
-        height: 130,
+        width: frameWidth,
+        height: frameHeight,
         child: Stack(
-          children: const [
-            _CornerBracket(alignment: Alignment.topLeft),
-            _CornerBracket(alignment: Alignment.topRight),
-            _CornerBracket(alignment: Alignment.bottomLeft),
-            _CornerBracket(alignment: Alignment.bottomRight),
+          clipBehavior: Clip.hardEdge,
+          children: [
+            // Corner brackets
+            const _CornerBracket(alignment: Alignment.topLeft),
+            const _CornerBracket(alignment: Alignment.topRight),
+            const _CornerBracket(alignment: Alignment.bottomLeft),
+            const _CornerBracket(alignment: Alignment.bottomRight),
+
+            // Animated scan line
+            AnimatedBuilder(
+              animation: scanAnimation,
+              builder: (context, _) {
+                final top = scanAnimation.value * (frameHeight - 2);
+                return Positioned(
+                  left: 10,
+                  right: 10,
+                  top: top,
+                  height: 2,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.white.withOpacity(0.0),
+                          Colors.white.withOpacity(0.85),
+                          Colors.white.withOpacity(0.0),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+
+            // "Meter Display" label
+            Positioned(
+              bottom: 6,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.45),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text(
+                    'Meter Display',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -505,12 +685,14 @@ class _ScanFrameOverlay extends StatelessWidget {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Corner bracket widget
+// ---------------------------------------------------------------------------
+
 class _CornerBracket extends StatelessWidget {
   final Alignment alignment;
 
-  const _CornerBracket({
-    required this.alignment,
-  });
+  const _CornerBracket({required this.alignment});
 
   @override
   Widget build(BuildContext context) {
@@ -553,6 +735,10 @@ class _CornerBracket extends StatelessWidget {
     );
   }
 }
+
+// ---------------------------------------------------------------------------
+// Reusable circle icon button
+// ---------------------------------------------------------------------------
 
 class _CircleIconButton extends StatelessWidget {
   final IconData icon;

@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart' hide AuthProvider;
 import 'package:flutter/material.dart';
-
-import '../../models/meter_reading_model.dart';
+import 'package:provider/provider.dart';
+import 'package:bantay_bill/l10n/app_localizations.dart';
+import '../../Models/meter_reading_model.dart';
+import '../../Providers/property_provider.dart';
 import '../../services/meter_service.dart';
 import '../../services/utility_rate_service.dart';
 
@@ -55,8 +57,10 @@ class _ManualMeterInputScreenState extends State<ManualMeterInputScreen> {
     }
 
     try {
+      final propertyId = Provider.of<PropertyProvider>(context, listen: false).activeProperty?.id ?? '';
       final latest = await _meterService.getLatestReading(
         uid: user.uid,
+        propertyId: propertyId,
         meterType: _meterType,
       );
 
@@ -94,7 +98,7 @@ class _ManualMeterInputScreenState extends State<ManualMeterInputScreen> {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user == null) {
-      _showSnackBar('No logged-in user found.', isError: true);
+      _showSnackBar(AppLocalizations.of(context)!.noLoggedInUser, isError: true);
       return;
     }
 
@@ -103,8 +107,10 @@ class _ManualMeterInputScreenState extends State<ManualMeterInputScreen> {
     try {
       final reading = double.parse(_readingController.text.trim());
 
+      final propertyId = Provider.of<PropertyProvider>(context, listen: false).activeProperty?.id ?? '';
       final savedReading = await _meterService.saveManualReading(
         uid: user.uid,
+        propertyId: propertyId,
         meterType: _meterType,
         reading: reading,
         allowReset: allowReset,
@@ -135,19 +141,18 @@ class _ManualMeterInputScreenState extends State<ManualMeterInputScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
-          title: const Text('New Meter Cycle?'),
-          content: const Text(
-            'This reading is lower than your previous reading.\n\n'
-            'Only continue if your meter was replaced, reset, or you are starting a new cycle.',
+          title: Text(AppLocalizations.of(context)!.newMeterCycle),
+          content: Text(
+            AppLocalizations.of(context)!.newMeterCycleMessage,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context)!.cancel),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Save as Reset'),
+              child: Text(AppLocalizations.of(context)!.saveAsReset),
             ),
           ],
         );
@@ -173,7 +178,7 @@ class _ManualMeterInputScreenState extends State<ManualMeterInputScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(22),
           ),
-          title: const Text('Reading Saved'),
+          title: Text(AppLocalizations.of(context)!.readingSaved),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,7 +215,7 @@ class _ManualMeterInputScreenState extends State<ManualMeterInputScreen> {
               if (savedReading.isReset) ...[
                 const SizedBox(height: 12),
                 Text(
-                  'Saved as a new meter cycle.',
+                  AppLocalizations.of(context)!.savedAsNewMeterCycle,
                   style: TextStyle(
                     color: Colors.orange.shade700,
                     fontWeight: FontWeight.w600,
@@ -225,7 +230,7 @@ class _ManualMeterInputScreenState extends State<ManualMeterInputScreen> {
                 Navigator.pop(dialogContext);
                 Navigator.pop(context, true);
               },
-              child: const Text('Done'),
+              child: Text(AppLocalizations.of(context)!.done),
             ),
           ],
         );
@@ -256,7 +261,7 @@ void _showSnackBar(String message, {bool isError = false}) {
     return Scaffold(
       backgroundColor: const Color(0xFFF3F8FC),
       appBar: AppBar(
-        title: const Text('Manual Meter Input'),
+        title: Text(AppLocalizations.of(context)!.manualMeterInput),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.black87,
@@ -295,7 +300,7 @@ void _showSnackBar(String message, {bool isError = false}) {
                                 )
                               : const Icon(Icons.save_outlined),
                           label: Text(
-                            _isSaving ? 'Saving...' : 'Save Reading',
+                            _isSaving ? AppLocalizations.of(context)!.saving : AppLocalizations.of(context)!.saveReading,
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                             ),
@@ -365,7 +370,7 @@ Widget _skeletonBox({required double height}) {
           ),
           const SizedBox(height: 14),
           Text(
-            isElectric ? 'Electric Meter' : 'Water Meter',
+            isElectric ? AppLocalizations.of(context)!.electricMeter : AppLocalizations.of(context)!.waterMeter,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -374,8 +379,8 @@ Widget _skeletonBox({required double height}) {
           const SizedBox(height: 6),
           Text(
             isElectric
-                ? 'Enter your latest electric meter reading.'
-                : 'Enter your latest water meter reading.',
+                ? AppLocalizations.of(context)!.enterLatestElectricReading
+                : AppLocalizations.of(context)!.enterLatestWaterReading,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.grey.shade700,
@@ -401,17 +406,17 @@ Widget _skeletonBox({required double height}) {
       ),
       validator: (value) {
         if (value == null || value.trim().isEmpty) {
-          return 'Please enter a meter reading';
+          return AppLocalizations.of(context)!.pleaseEnterMeterReading;
         }
 
         final reading = double.tryParse(value.trim());
 
         if (reading == null) {
-          return 'Please enter a valid number';
+          return AppLocalizations.of(context)!.pleaseEnterValidNumber;
         }
 
         if (reading < 0) {
-          return 'Reading cannot be negative';
+          return AppLocalizations.of(context)!.readingCannotBeNegative;
         }
 
         return null;
@@ -421,7 +426,7 @@ Widget _skeletonBox({required double height}) {
 
   Widget _buildInfoCard(String unit, MaterialColor accentColor) {
     final lastReadingText = _latestReading == null
-        ? 'No previous reading yet'
+        ? AppLocalizations.of(context)!.noPreviousReading
         : '${_latestReading!.reading.toStringAsFixed(2)} $unit';
 
     return Container(
@@ -432,6 +437,7 @@ Widget _skeletonBox({required double height}) {
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
+            // ignore: deprecated_member_use
             color: Colors.black.withOpacity(0.025),
             blurRadius: 12,
             offset: const Offset(0, 6),
@@ -442,14 +448,14 @@ Widget _skeletonBox({required double height}) {
         children: [
           _infoRow(
             icon: Icons.history,
-            label: 'Last reading',
+            label: AppLocalizations.of(context)!.lastReading,
             value: lastReadingText,
             color: accentColor,
           ),
           const SizedBox(height: 12),
           _infoRow(
             icon: Icons.payments_outlined,
-            label: 'Current rate',
+            label: AppLocalizations.of(context)!.currentRate,
             value: '₱${_rate.toStringAsFixed(2)} per $unit',
             color: accentColor,
           ),

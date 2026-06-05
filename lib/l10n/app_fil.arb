@@ -1,0 +1,885 @@
+{
+  "@@locale": "fil",
+
+  "appTitle": "BantayBill",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+
+  "dashboard": "Dashboard",
+  "@dashboard": {
+    "description": "Dashboard navigation label"
+  },
+
+  "electricLabel": "Kuryente",
+  "@electricLabel": {
+    "description": "Label for electric utility type"
+  },
+
+  "waterLabel": "Tubig",
+  "@waterLabel": {
+    "description": "Label for water utility type"
+  },
+
+  "addReading": "Magdagdag ng Pagbasa",
+  "@addReading": {
+    "description": "Button label to add a meter reading"
+  },
+
+  "savingTips": "Mga Tip sa Pagtitipid",
+  "@savingTips": {
+    "description": "Navigation label for saving tips screen"
+  },
+
+  "reminders": "Mga Paalala",
+  "@reminders": {
+    "description": "Navigation label for payment reminders screen"
+  },
+
+  "properties": "Mga Ari-arian",
+  "@properties": {
+    "description": "Navigation label for properties screen"
+  },
+
+  "budget": "Badyet",
+  "@budget": {
+    "description": "Navigation label for budget screen"
+  },
+
+  "todaysTip": "Tip Ngayon",
+  "@todaysTip": {
+    "description": "Header label for the daily tip widget on the dashboard"
+  },
+
+  "basedOnYourUsage": "Batay sa Iyong Paggamit",
+  "@basedOnYourUsage": {
+    "description": "Header for personalized recommendations section in TipsScreen"
+  },
+
+  "noRemindersSet": "Walang nakatakdang paalala. Pindutin ang + para magdagdag ng isa.",
+  "@noRemindersSet": {
+    "description": "Empty state message on RemindersScreen"
+  },
+
+  "paymentRemindersDue": "Malapit nang mag-due ang bayad sa Bill",
+  "@paymentRemindersDue": {
+    "description": "Notification title for payment reminder"
+  },
+
+  "myProperties": "Aking mga Ari-arian",
+  "@myProperties": {
+    "description": "AppBar title on PropertiesScreen"
+  },
+
+  "noProperties": "Walang mga ari-arian. Lumikha ng iyong unang ari-arian.",
+  "@noProperties": {
+    "description": "Empty state message when user has no properties"
+  },
+
+  "maxPropertiesReached": "Naabot mo na ang maximum na 5 ari-arian.",
+  "@maxPropertiesReached": {
+    "description": "Message shown when user tries to create more than 5 properties"
+  },
+
+  "setUpBudget": "Magtakda ng Badyet",
+  "@setUpBudget": {
+    "description": "Button or prompt to set up a budget"
+  },
+
+  "checkBackSoon": "Bumalik muli para sa mga tip sa pagtitipid.",
+  "@checkBackSoon": {
+    "description": "Fallback message when the tips library is empty"
+  },
+
+  "addMoreReadings": "Magdagdag ng higit pang mga pagbasa para makakuha ng personalisadong mga tip.",
+  "@addMoreReadings": {
+    "description": "Message shown when user has fewer than 1 month of readings for personalized tips"
+  },
+
+  "requestTimedOut": "Nag-time out ang kahilingan. Pakisubukan muli.",
+  "@requestTimedOut": {
+    "description": "Error message when a Firestore read exceeds the timeout threshold"
+  },
+
+  "paymentReminders": "Mga Paalala sa Pagbabayad",
+  "@paymentReminders": {
+    "description": "AppBar title on RemindersScreen"
+  },
+
+  "newReminder": "Bagong Paalala",
+  "@newReminder": {
+    "description": "AppBar title when creating a new reminder"
+  },
+
+  "editReminder": "I-edit ang Paalala",
+  "@editReminder": {
+    "description": "AppBar title when editing an existing reminder"
+  },
+
+  "utilityType": "Uri ng Serbisyo",
+  "@utilityType": {
+    "description": "Label for utility type selector in reminder form"
+  },
+
+  "dueDay": "Araw ng Pagbabayad",
+  "@dueDay": {
+    "description": "Label for due day field in reminder form"
+  },
+
+  "advanceNotice": "Paunang Abiso",
+  "@advanceNotice": {
+    "description": "Label for advance notice selector in reminder form"
+  },
+
+  "daysBefore": "araw bago",
+  "@daysBefore": {
+    "description": "Suffix for advance notice option (e.g. '3 araw bago')"
+  },
+
+  "save": "I-save",
+  "@save": {
+    "description": "Generic save button label"
+  },
+
+  "cancel": "Kanselahin",
+  "@cancel": {
+    "description": "Generic cancel button label"
+  },
+
+  "delete": "Burahin",
+  "@delete": {
+    "description": "Generic delete button label"
+  },
+
+  "edit": "I-edit",
+  "@edit": {
+    "description": "Generic edit button label"
+  },
+
+  "confirm": "Kumpirmahin",
+  "@confirm": {
+    "description": "Generic confirm button label"
+  },
+
+  "dueDayValidationError": "Pumili ng petsa ng pagbabayad sa pagitan ng 1 at 28 upang matiyak na mag-fire ang mga paalala bawat buwan.",
+  "@dueDayValidationError": {
+    "description": "Validation error message when user selects a due date outside [1, 28]"
+  },
+
+  "invalidDueDayMessage": "Pumili ng petsa ng pagbabayad sa pagitan ng 1 at 28 upang matiyak na mag-fire ang mga paalala bawat buwan.",
+  "@invalidDueDayMessage": {
+    "description": "Validation error when due day is outside [1, 28]"
+  },
+
+  "deleteReminderConfirmTitle": "Burahin ang Paalala?",
+  "@deleteReminderConfirmTitle": {
+    "description": "Confirmation dialog title for deleting a reminder"
+  },
+
+  "deleteReminderConfirmMessage": "Permanenteng mabubura ang paalala at ang naka-schedule na notification nito.",
+  "@deleteReminderConfirmMessage": {
+    "description": "Confirmation dialog body for deleting a reminder"
+  },
+
+  "saveReminder": "I-save",
+  "@saveReminder": {
+    "description": "Button label to save a reminder"
+  },
+
+  "newProperty": "Bagong Ari-arian",
+  "@newProperty": {
+    "description": "AppBar title when creating a new property"
+  },
+
+  "editProperty": "I-edit ang Ari-arian",
+  "@editProperty": {
+    "description": "AppBar title when editing an existing property"
+  },
+
+  "propertyName": "Pangalan ng Ari-arian",
+  "@propertyName": {
+    "description": "Label for property name field"
+  },
+
+  "propertyNameValidationError": "Ang pangalan ng ari-arian ay dapat 1–40 na karakter.",
+  "@propertyNameValidationError": {
+    "description": "Validation error for property name field"
+  },
+
+  "cannotDeleteDefaultProperty": "Hindi mo mabubura ang iyong default na ari-arian. Magtakda muna ng ibang ari-arian bilang default.",
+  "@cannotDeleteDefaultProperty": {
+    "description": "Error message when user tries to delete the default property"
+  },
+
+  "deletePropertyWarning": "Permanenteng mabubura ang lahat ng pagbasa at badyet para sa ari-ariang ito.",
+  "@deletePropertyWarning": {
+    "description": "Warning shown in delete confirmation dialog for a property"
+  },
+
+  "deletePropertyConfirmTitle": "Burahin ang Ari-arian?",
+  "@deletePropertyConfirmTitle": {
+    "description": "Confirmation dialog title for deleting a property"
+  },
+
+  "deletePropertyConfirmMessage": "Permanenteng mabubura ang lahat ng pagbasa at badyet para sa ari-ariang ito. Hindi ito maibabalik.",
+  "@deletePropertyConfirmMessage": {
+    "description": "Confirmation dialog body for deleting a property"
+  },
+
+  "setAsDefault": "Itakda bilang Default",
+  "@setAsDefault": {
+    "description": "Option in property list tile menu to set as default property"
+  },
+
+  "defaultBadge": "Default",
+  "@defaultBadge": {
+    "description": "Badge label shown next to the default property"
+  },
+
+  "thisMonth": "Ngayong Buwan",
+  "@thisMonth": {
+    "description": "Section header for current month data on Dashboard"
+  },
+
+  "monthlyEstimate": "Tinatayang Bayad sa Buwan",
+  "@monthlyEstimate": {
+    "description": "Label for monthly estimated bill on Dashboard"
+  },
+
+  "budgetStatus": "Katayuan ng Badyet",
+  "@budgetStatus": {
+    "description": "Section header for budget status on Dashboard"
+  },
+
+  "noBudgetSet": "Walang badyet na nakatakda.",
+  "@noBudgetSet": {
+    "description": "Message shown when no budget has been configured"
+  },
+
+  "consumption": "Konsumo",
+  "@consumption": {
+    "description": "Label for consumption value"
+  },
+
+  "estimatedBill": "Tinatayang Bayad",
+  "@estimatedBill": {
+    "description": "Label for estimated bill amount"
+  },
+
+  "history": "Kasaysayan",
+  "@history": {
+    "description": "Navigation label for history screen"
+  },
+
+  "noReadingsYet": "Wala pang mga pagbasa.",
+  "@noReadingsYet": {
+    "description": "Empty state message on HistoryScreen"
+  },
+
+  "meterReading": "Pagbasa ng Metro",
+  "@meterReading": {
+    "description": "Label for meter reading value"
+  },
+
+  "previousReading": "Nakaraang Pagbasa",
+  "@previousReading": {
+    "description": "Label for previous meter reading value"
+  },
+
+  "profile": "Profil",
+  "@profile": {
+    "description": "Navigation label for profile screen"
+  },
+
+  "signOut": "Mag-sign Out",
+  "@signOut": {
+    "description": "Button label to sign out"
+  },
+
+  "signIn": "Mag-sign In",
+  "@signIn": {
+    "description": "Button label to sign in"
+  },
+
+  "email": "Email",
+  "@email": {
+    "description": "Label for email input field"
+  },
+
+  "password": "Password",
+  "@password": {
+    "description": "Label for password input field"
+  },
+
+  "allTips": "Lahat ng Tip",
+  "@allTips": {
+    "description": "Section header for the full tips list on TipsScreen"
+  },
+
+  "electric": "Kuryente",
+  "@electric": {
+    "description": "Category label for electric tips"
+  },
+
+  "water": "Tubig",
+  "@water": {
+    "description": "Category label for water tips"
+  },
+
+  "general": "Pangkalahatan",
+  "@general": {
+    "description": "Category label for general tips"
+  },
+
+  "checkBackSoonTips": "Bumalik muli para sa mga tip sa pagtitipid.",
+  "@checkBackSoonTips": {
+    "description": "Empty state message on TipsScreen when tips list is empty"
+  },
+
+  "savingTipsTitle": "Mga Tip sa Pagtitipid",
+  "@savingTipsTitle": {
+    "description": "AppBar title on TipsScreen"
+  },
+
+  "next": "Susunod",
+  "@next": {
+    "description": "Label for next scheduled reminder date"
+  },
+
+  "remindDaysBefore": "Ipaalala {days} araw bago",
+  "@remindDaysBefore": {
+    "description": "Subtitle showing advance notice for a reminder",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+
+  "electricDueDayTitle": "Kuryente — Araw ng pagbabayad {day}",
+  "@electricDueDayTitle": {
+    "description": "Title for electric reminder list tile",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+
+  "waterDueDayTitle": "Tubig — Araw ng pagbabayad {day}",
+  "@waterDueDayTitle": {
+    "description": "Title for water reminder list tile",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+
+  "notificationPermissionRequired": "Kailangan ang pahintulot sa notification para gumana ang mga paalala.",
+  "@notificationPermissionRequired": {
+    "description": "Message explaining notification permission is required for reminders"
+  },
+
+  "openSettings": "Buksan ang Mga Setting",
+  "@openSettings": {
+    "description": "Button to open system permission settings"
+  },
+
+  "loading": "Naglo-load...",
+  "@loading": {
+    "description": "Generic loading indicator label"
+  },
+
+  "error": "Error",
+  "@error": {
+    "description": "Generic error label"
+  },
+
+  "retry": "Subukan Muli",
+  "@retry": {
+    "description": "Generic retry button label"
+  },
+
+  "createFirstProperty": "Lumikha ng iyong unang ari-arian para simulan ang pagsubaybay ng utility.",
+  "@createFirstProperty": {
+    "description": "Prompt nudging users to create their first property"
+  },
+
+  "budgetSetup": "Setup ng Badyet",
+  "@budgetSetup": {
+    "description": "AppBar title on BudgetSetupScreen"
+  },
+
+  "electricBudget": "Badyet sa Kuryente",
+  "@electricBudget": {
+    "description": "Label for electric budget input field"
+  },
+
+  "waterBudget": "Badyet sa Tubig",
+  "@waterBudget": {
+    "description": "Label for water budget input field"
+  },
+
+  "manualMeterInput": "Manu-manong Input ng Metro",
+  "@manualMeterInput": {
+    "description": "AppBar title on ManualMeterInputScreen"
+  },
+
+  "currentReading": "Kasalukuyang Pagbasa",
+  "@currentReading": {
+    "description": "Label for current meter reading input field"
+  },
+
+  "submitReading": "Isumite ang Pagbasa",
+  "@submitReading": {
+    "description": "Button label to submit a meter reading"
+  },
+
+  "readingSubmitted": "Matagumpay na naisumite ang pagbasa.",
+  "@readingSubmitted": {
+    "description": "Success message after submitting a meter reading"
+  },
+
+  "resetReadings": "I-reset ang Lahat ng Pagbasa",
+  "@resetReadings": {
+    "description": "Button label to reset all meter readings"
+  },
+
+  "confirmReset": "Kumpirmahin ang Reset",
+  "@confirmReset": {
+    "description": "Title for reset confirmation dialog"
+  },
+
+  "resetWarning": "Permanenteng mabubura ang lahat ng pagbasa. Hindi ito maibabalik.",
+  "@resetWarning": {
+    "description": "Warning message in reset confirmation dialog"
+  },
+
+  "addMeterReading": "Magdagdag ng Pagbasa ng Metro",
+  "@addMeterReading": {
+    "description": "Section header on Dashboard for add meter reading actions"
+  },
+
+  "consumptionHistory": "Kasaysayan ng Konsumo",
+  "@consumptionHistory": {
+    "description": "Section header on Dashboard for history links"
+  },
+
+  "electricHistory": "Kasaysayan ng Kuryente",
+  "@electricHistory": {
+    "description": "Button/screen label for electric meter history"
+  },
+
+  "waterHistory": "Kasaysayan ng Tubig",
+  "@waterHistory": {
+    "description": "Button/screen label for water meter history"
+  },
+
+  "scanElectricMeter": "I-scan ang Metro ng Kuryente",
+  "@scanElectricMeter": {
+    "description": "Bottom sheet option to scan electric meter via camera"
+  },
+
+  "scanWaterMeter": "I-scan ang Metro ng Tubig",
+  "@scanWaterMeter": {
+    "description": "Bottom sheet option to scan water meter via camera"
+  },
+
+  "manualInput": "Manu-manong input",
+  "@manualInput": {
+    "description": "Subtitle on dashboard action buttons for manual meter entry"
+  },
+
+  "cameraOcr": "Camera OCR",
+  "@cameraOcr": {
+    "description": "Subtitle on dashboard action buttons for camera scan"
+  },
+
+  "viewUsage": "Tingnan ang paggamit",
+  "@viewUsage": {
+    "description": "Subtitle on dashboard history buttons"
+  },
+
+  "setBudgetPrompt": "Magtakda ng buwanang badyet para subaybayan ang iyong mga limitasyon sa gastos.",
+  "@setBudgetPrompt": {
+    "description": "Description in budget prompt card"
+  },
+
+  "utilityRates": "Mga Rate ng Serbisyo",
+  "@utilityRates": {
+    "description": "Menu item label and screen title for Utility Rates settings"
+  },
+
+  "aboutApp": "Tungkol sa App",
+  "@aboutApp": {
+    "description": "Menu item label for About App dialog"
+  },
+
+  "logout": "Mag-logout",
+  "@logout": {
+    "description": "Menu item label for logout action"
+  },
+
+  "electricMeter": "Metro ng Kuryente",
+  "@electricMeter": {
+    "description": "Header on manual input screen for electric meter"
+  },
+
+  "waterMeter": "Metro ng Tubig",
+  "@waterMeter": {
+    "description": "Header on manual input screen for water meter"
+  },
+
+  "enterLatestElectricReading": "Ilagay ang iyong pinakabagong pagbasa ng metro ng kuryente.",
+  "@enterLatestElectricReading": {
+    "description": "Subtitle on manual input header card for electric"
+  },
+
+  "enterLatestWaterReading": "Ilagay ang iyong pinakabagong pagbasa ng metro ng tubig.",
+  "@enterLatestWaterReading": {
+    "description": "Subtitle on manual input header card for water"
+  },
+
+  "saveReading": "I-save ang Pagbasa",
+  "@saveReading": {
+    "description": "Button label to save a meter reading"
+  },
+
+  "saving": "Nagse-save...",
+  "@saving": {
+    "description": "Loading state label on save button"
+  },
+
+  "lastReading": "Huling pagbasa",
+  "@lastReading": {
+    "description": "Label for previous reading info row"
+  },
+
+  "noPreviousReading": "Wala pang nakaraang pagbasa",
+  "@noPreviousReading": {
+    "description": "Placeholder when no prior reading exists"
+  },
+
+  "currentRate": "Kasalukuyang rate",
+  "@currentRate": {
+    "description": "Label for current utility rate info row"
+  },
+
+  "pleaseEnterMeterReading": "Mangyaring ilagay ang pagbasa ng metro",
+  "@pleaseEnterMeterReading": {
+    "description": "Validation error when meter reading field is empty"
+  },
+
+  "pleaseEnterValidNumber": "Mangyaring maglagay ng wastong numero",
+  "@pleaseEnterValidNumber": {
+    "description": "Validation error when input is not a valid number"
+  },
+
+  "readingCannotBeNegative": "Ang pagbasa ay hindi maaaring negatibo",
+  "@readingCannotBeNegative": {
+    "description": "Validation error when reading value is negative"
+  },
+
+  "newMeterCycle": "Bagong Siklo ng Metro?",
+  "@newMeterCycle": {
+    "description": "Dialog title for meter reset confirmation"
+  },
+
+  "newMeterCycleMessage": "Ang pagbasang ito ay mas mababa kaysa sa nakaraang pagbasa.\n\nItuloy lamang kung ang iyong metro ay napalitan, na-reset, o nagsisimula ka ng bagong siklo.",
+  "@newMeterCycleMessage": {
+    "description": "Dialog message explaining meter reset scenario"
+  },
+
+  "saveAsReset": "I-save bilang Reset",
+  "@saveAsReset": {
+    "description": "Dialog confirm button for meter reset"
+  },
+
+  "readingSaved": "Nai-save ang Pagbasa",
+  "@readingSaved": {
+    "description": "Title of the success dialog after saving a reading"
+  },
+
+  "done": "Tapos Na",
+  "@done": {
+    "description": "Button label to dismiss a success dialog"
+  },
+
+  "savedAsNewMeterCycle": "Nai-save bilang bagong siklo ng metro.",
+  "@savedAsNewMeterCycle": {
+    "description": "Additional note in saved dialog when reading was a reset"
+  },
+
+  "noReadingsMessage": "I-scan o manu-manong idagdag ang iyong unang pagbasa ng metro para simulan ang pagbuo ng iyong kasaysayan ng paggamit.",
+  "@noReadingsMessage": {
+    "description": "Empty state body on HistoryScreen"
+  },
+
+  "readingRecords": "Mga Rekord ng Pagbasa",
+  "@readingRecords": {
+    "description": "Section header above reading list on HistoryScreen"
+  },
+
+  "usageTrend": "Trend ng Paggamit",
+  "@usageTrend": {
+    "description": "Chart section title on HistoryScreen"
+  },
+
+  "latestEstimatedBill": "Pinakabagong Tinatayang Bayad",
+  "@latestEstimatedBill": {
+    "description": "Label in summary card on HistoryScreen"
+  },
+
+  "totalUsage": "Kabuuang paggamit",
+  "@totalUsage": {
+    "description": "Summary row label on HistoryScreen"
+  },
+
+  "averagePerReading": "Karaniwan bawat pagbasa",
+  "@averagePerReading": {
+    "description": "Summary row label on HistoryScreen"
+  },
+
+  "totalEstimatedCost": "Kabuuang tinatayang gastos",
+  "@totalEstimatedCost": {
+    "description": "Summary row label on HistoryScreen"
+  },
+
+  "daily": "Araw-araw",
+  "@daily": {
+    "description": "Toggle label for daily view mode in history"
+  },
+
+  "weekly": "Linggu-linggo",
+  "@weekly": {
+    "description": "Toggle label for weekly view mode in history"
+  },
+
+  "monthly": "Buwan-buwan",
+  "@monthly": {
+    "description": "Toggle label for monthly view mode in history"
+  },
+
+  "spike": "Talon",
+  "@spike": {
+    "description": "Badge label for anomalous consumption spike in history"
+  },
+
+  "myProfile": "Aking Profil",
+  "@myProfile": {
+    "description": "AppBar title on ProfileScreen"
+  },
+
+  "personalInformation": "Personal na Impormasyon",
+  "@personalInformation": {
+    "description": "Section header on ProfileScreen"
+  },
+
+  "displayName": "Display Name",
+  "@displayName": {
+    "description": "Label for display name text field on ProfileScreen"
+  },
+
+  "pleaseEnterDisplayName": "Mangyaring ilagay ang iyong display name",
+  "@pleaseEnterDisplayName": {
+    "description": "Validation error on ProfileScreen name field"
+  },
+
+  "saveChanges": "I-save ang mga Pagbabago",
+  "@saveChanges": {
+    "description": "Button label on ProfileScreen to save profile edits"
+  },
+
+  "profileUpdatedSuccessfully": "Matagumpay na na-update ang profil!",
+  "@profileUpdatedSuccessfully": {
+    "description": "SnackBar message after successful profile update"
+  },
+
+  "testingTools": "Mga Kasangkapan sa Pagsubok",
+  "@testingTools": {
+    "description": "Section header for testing tools on ProfileScreen"
+  },
+
+  "resetTestReadings": "I-reset ang mga Pagbasa sa Pagsubok",
+  "@resetTestReadings": {
+    "description": "Title for the reset readings section on ProfileScreen"
+  },
+
+  "resetReadingsDescription": "Binubura lamang ang mga naka-save na pagbasa ng metro. Ang iyong profil at mga rate ng serbisyo ay mananatiling hindi nagbabago.",
+  "@resetReadingsDescription": {
+    "description": "Description for reset readings action on ProfileScreen"
+  },
+
+  "resetting": "Rine-reset...",
+  "@resetting": {
+    "description": "Loading state label for reset readings button"
+  },
+
+  "resetMeterReadingsTitle": "I-reset ang mga pagbasa ng metro?",
+  "@resetMeterReadingsTitle": {
+    "description": "Confirmation dialog title for resetting readings"
+  },
+
+  "resetMeterReadingsMessage": "Aalisin nito ang lahat ng naka-save na pagbasa ng kuryente at tubig na ginamit sa pagsubok.\n\nAng iyong mga rate ng serbisyo at profil ay hindi mabubura.\n\nHindi maaaring ibalik ang aksyon na ito.",
+  "@resetMeterReadingsMessage": {
+    "description": "Confirmation dialog body for resetting readings"
+  },
+
+  "reset": "I-reset",
+  "@reset": {
+    "description": "Confirm button in reset readings dialog"
+  },
+
+  "testReadingsResetSuccessfully": "Matagumpay na na-reset ang mga pagbasa sa pagsubok.",
+  "@testReadingsResetSuccessfully": {
+    "description": "SnackBar message after successful readings reset"
+  },
+
+  "budgetAlertsHistory": "Kasaysayan ng mga Alerto sa Badyet",
+  "@budgetAlertsHistory": {
+    "description": "AppBar title on BudgetHistoryScreen"
+  },
+
+  "noThresholdEvents": "Wala pang naitala na mga kaganapan sa threshold.",
+  "@noThresholdEvents": {
+    "description": "Empty state message on BudgetHistoryScreen"
+  },
+
+  "failedToLoadHistory": "Nabigo ang pag-load ng kasaysayan. Pakisubukan muli.",
+  "@failedToLoadHistory": {
+    "description": "Error state message on BudgetHistoryScreen"
+  },
+
+  "viewHistory": "Tingnan ang Kasaysayan",
+  "@viewHistory": {
+    "description": "Action button on BudgetSetupScreen to open budget history"
+  },
+
+  "monthlyBudget": "Buwanang badyet",
+  "@monthlyBudget": {
+    "description": "Label for budget amount text fields on BudgetSetupScreen"
+  },
+
+  "currentSpending": "Kasalukuyang gastos",
+  "@currentSpending": {
+    "description": "Label for current spending shown on budget cards"
+  },
+
+  "saveBudget": "I-save ang Badyet",
+  "@saveBudget": {
+    "description": "Button label to save budget on BudgetSetupScreen"
+  },
+
+  "budgetSavedSuccessfully": "Matagumpay na nai-save ang badyet!",
+  "@budgetSavedSuccessfully": {
+    "description": "SnackBar message after budget is saved"
+  },
+
+  "enterValidNumber": "Maglagay ng wastong numero",
+  "@enterValidNumber": {
+    "description": "Validation error for non-numeric budget input"
+  },
+
+  "amountMustBeAtLeast": "Ang halaga ay dapat hindi bababa sa ₱1.00",
+  "@amountMustBeAtLeast": {
+    "description": "Validation error when budget amount is below minimum"
+  },
+
+  "alertThresholdsInfo": "Makakatanggap ka ng alerto kapag ang gastos ay umabot sa:",
+  "@alertThresholdsInfo": {
+    "description": "Header text in thresholds info card on BudgetSetupScreen"
+  },
+
+  "threshold75Label": "Babala — papalapit na sa iyong limitasyon",
+  "@threshold75Label": {
+    "description": "Description for 75% budget threshold"
+  },
+
+  "threshold90Label": "Mataas na Babala — malapit na sa iyong limitasyon",
+  "@threshold90Label": {
+    "description": "Description for 90% budget threshold"
+  },
+
+  "threshold100Label": "Labis sa Badyet — nalampasan na ang limitasyon",
+  "@threshold100Label": {
+    "description": "Description for 100% budget threshold"
+  },
+
+  "notificationsDisabledBanner": "Naka-disable ang mga push notification. Ang mga alerto sa badyet ay lalabas lamang sa loob ng app. I-enable ang mga notification sa mga setting ng iyong device para makatanggap ng mga push alert.",
+  "@notificationsDisabledBanner": {
+    "description": "Banner shown when notification permission is denied on BudgetSetupScreen"
+  },
+
+  "billPaymentDueSoon": "Malapit nang mag-due ang Bayad sa Bill",
+  "@billPaymentDueSoon": {
+    "description": "Title of the payment reminder push notification"
+  },
+
+  "electricDueInDays": "Ang iyong bayad sa Kuryente ay mag-due na sa {days} araw.",
+  "@electricDueInDays": {
+    "description": "Body of the electric payment reminder push notification",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "Number of days until due date"
+      }
+    }
+  },
+
+  "waterDueInDays": "Ang iyong bayad sa Tubig ay mag-due na sa {days} araw.",
+  "@waterDueInDays": {
+    "description": "Body of the water payment reminder push notification",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "Number of days until due date"
+      }
+    }
+  },
+
+  "failedToLoadReadings": "Nabigo ang pag-load ng mga pagbasa. Pakisubukan muli.",
+  "@failedToLoadReadings": {
+    "description": "SnackBar error when reading data fails to load"
+  },
+
+  "noLoggedInUser": "Walang nakalog-in na user.",
+  "@noLoggedInUser": {
+    "description": "Error message when no authenticated user is found"
+  },
+
+  "notAuthenticated": "Hindi authenticated.",
+  "@notAuthenticated": {
+    "description": "Error message when user is not authenticated"
+  },
+
+  "noUserDataFound": "Walang nahanap na data ng user.",
+  "@noUserDataFound": {
+    "description": "Message shown on ProfileScreen when user data is missing"
+  },
+
+  "googleProfilePhotoConnected": "Nakakonekta ang Google profile photo",
+  "@googleProfilePhotoConnected": {
+    "description": "Status text on ProfileScreen when Google photo is used"
+  },
+
+  "usingDefaultAvatar": "Gumagamit ng default na profile avatar",
+  "@usingDefaultAvatar": {
+    "description": "Status text on ProfileScreen when no Google photo"
+  },
+
+  "failedToResetReadings": "Nabigo ang pag-reset ng mga pagbasa.",
+  "@failedToResetReadings": {
+    "description": "Error SnackBar when readings reset fails"
+  },
+
+  "scanElectric": "I-scan ang Kuryente",
+  "@scanElectric": {
+    "description": "Dashboard action button title for scanning electric meter"
+  },
+
+  "scanWater": "I-scan ang Tubig",
+  "@scanWater": {
+    "description": "Dashboard action button title for scanning water meter"
+  }
+}

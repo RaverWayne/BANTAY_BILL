@@ -2,10 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../providers/auth_provider.dart';
+import '../../Providers/auth_provider.dart';
 import '../../services/logging_service.dart';
-import '../home/dashboard_screen.dart';
-import 'login_screen.dart';
 
 class EmailVerificationScreen extends StatefulWidget {
   final String email;
@@ -72,13 +70,9 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
                   onPressed: () {
                     Navigator.pop(dialogContext);
                     if (mounted) {
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const DashboardScreen(),
-                        ),
-                        (route) => false,
-                      );
+                      // Pop back to root — AuthWrapper will detect the verified
+                      // user and navigate to DashboardScreen automatically
+                      Navigator.of(context).popUntil((route) => route.isFirst);
                     }
                   },
                   icon: const Icon(Icons.check_circle),
@@ -164,11 +158,8 @@ class _EmailVerificationScreenState extends State<EmailVerificationScreen> {
     await authProvider.signOut();
 
     if (!mounted) return;
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginScreen()),
-      (route) => false,
-    );
+    // Pop back to root — AuthWrapper will detect sign-out and show LoginScreen
+    Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   @override

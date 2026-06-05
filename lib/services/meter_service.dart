@@ -1,10 +1,19 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../models/meter_reading_model.dart';
+import '../Models/meter_reading_model.dart';
 import 'utility_rate_service.dart';
 
 class MeterService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final UtilityRateService _utilityRateService = UtilityRateService();
+
+  /// Wraps a Firestore [future] in a 10-second timeout.
+  ///
+  /// Operations completing at exactly 10 seconds are allowed; only operations
+  /// that *exceed* 10 seconds throw a [TimeoutException]. (Req 12.6)
+  Future<T> _withTimeout<T>(Future<T> future) =>
+      future.timeout(const Duration(seconds: 10));
 
   double getRateForMeterType(String meterType) {
     switch (meterType) {
@@ -17,17 +26,24 @@ class MeterService {
     }
   }
 
+  // ignore: unused_element
   String _dailyDocId(String meterType, DateTime date) {
     return '${meterType}_${date.year}_${date.month}_${date.day}';
   }
 
-  Future<void> resetAllReadings(String uid) async {
+  /// Returns the Firestore collection path for meter readings scoped to a property.
+  String collectionPath(String uid, String propertyId) =>
+      'users/$uid/properties/$propertyId/meter_readings';
+
+  Future<void> resetAllReadings(String uid, {required String propertyId}) async {
     final collection = _firestore
         .collection('users')
         .doc(uid)
+        .collection('properties')
+        .doc(propertyId)
         .collection('meter_readings');
 
-    final snapshot = await collection.get();
+    final snapshot = await _withTimeout(collection.get());
 
     final batch = _firestore.batch();
 
@@ -35,21 +51,24 @@ class MeterService {
       batch.delete(doc.reference);
     }
 
-    await batch.commit();
+    await _withTimeout(batch.commit());
   }
 
   Future<MeterReadingModel?> getLatestReading({
     required String uid,
+    required String propertyId,
     required String meterType,
   }) async {
-    final query = await _firestore
+    final query = await _withTimeout(_firestore
         .collection('users')
         .doc(uid)
+        .collection('properties')
+        .doc(propertyId)
         .collection('meter_readings')
         .where('meterType', isEqualTo: meterType)
         .orderBy('createdAt', descending: true)
         .limit(1)
-        .get();
+        .get());
 
     if (query.docs.isEmpty) return null;
 
@@ -63,20 +82,23 @@ class MeterService {
 
   Future<MeterReadingModel?> getPreviousReadingBeforeToday({
     required String uid,
+    required String propertyId,
     required String meterType,
     required DateTime today,
   }) async {
     final startOfDay = DateTime(today.year, today.month, today.day);
 
-    final query = await _firestore
+    final query = await _withTimeout(_firestore
         .collection('users')
         .doc(uid)
+        .collection('properties')
+        .doc(propertyId)
         .collection('meter_readings')
         .where('meterType', isEqualTo: meterType)
         .where('createdAt', isLessThan: Timestamp.fromDate(startOfDay))
         .orderBy('createdAt', descending: true)
         .limit(1)
-        .get();
+        .get());
 
     if (query.docs.isEmpty) return null;
 
@@ -90,15 +112,18 @@ class MeterService {
 
   Future<List<MeterReadingModel>> getAllReadings({
     required String uid,
+    required String propertyId,
     required String meterType,
   }) async {
-    final query = await _firestore
+    final query = await _withTimeout(_firestore
         .collection('users')
         .doc(uid)
+        .collection('properties')
+        .doc(propertyId)
         .collection('meter_readings')
         .where('meterType', isEqualTo: meterType)
         .orderBy('createdAt', descending: true)
-        .get();
+        .get());
 
     return query.docs.map((doc) {
       return MeterReadingModel.fromMap(
@@ -110,15 +135,18 @@ class MeterService {
 
   Future<double> getMonthlyEstimatedBill({
     required String uid,
+    required String propertyId,
     required String meterType,
     required DateTime month,
   }) async {
     final startOfMonth = DateTime(month.year, month.month, 1);
     final startOfNextMonth = DateTime(month.year, month.month + 1, 1);
 
-    final query = await _firestore
+    final query = await _withTimeout(_firestore
         .collection('users')
         .doc(uid)
+        .collection('properties')
+        .doc(propertyId)
         .collection('meter_readings')
         .where('meterType', isEqualTo: meterType)
         .where(
@@ -129,7 +157,7 @@ class MeterService {
           'createdAt',
           isLessThan: Timestamp.fromDate(startOfNextMonth),
         )
-        .get();
+        .get());
 
     double total = 0;
 
@@ -149,6 +177,7 @@ class MeterService {
 
   Future<MeterReadingModel> saveManualReading({
     required String uid,
+    required String propertyId,
     required String meterType,
     required double reading,
     bool allowReset = false,
@@ -158,6 +187,7 @@ class MeterService {
 
     final previousReadingBeforeToday = await getPreviousReadingBeforeToday(
       uid: uid,
+      propertyId: propertyId,
       meterType: meterType,
       today: now,
     );
@@ -195,6 +225,8 @@ class MeterService {
     final docRef = _firestore
         .collection('users')
         .doc(uid)
+        .collection('properties')
+        .doc(propertyId)
         .collection('meter_readings')
         .doc(docId);
 
@@ -213,7 +245,7 @@ class MeterService {
       createdAt: now,
     );
 
-    await docRef.set(meterReading.toMap(), SetOptions(merge: true));
+    await _withTimeout(docRef.set(meterReading.toMap(), SetOptions(merge: true)));
 
     return meterReading;
   }
